@@ -342,7 +342,7 @@ body::before{
     <p class="sidebar-title">Índice de Bestias</p>
 
     <p class="group-label">⚖️ Origen</p>
-    <div class="nav-item locked" onclick="scrollTo('origen')">💠👤 Bestia Humano <span class="badge-soon">Pronto</span></div>
+    <div class="nav-item active" onclick="scrollToHumano()">👤 Bestia Humano ✓</div>
 
     <p class="group-label">👑 Puras</p>
     <div class="nav-item locked">💠🦁 Bestia León <span class="badge-soon">Pronto</span></div>
@@ -371,14 +371,127 @@ body::before{
       <div class="group-header">
         <span class="group-header-label origen">⚖️ Bestia Origen</span>
       </div>
-      <div class="soon-panel">
-        <span class="soon-emoji">💠👤</span>
-        <div class="soon-info">
-          <div class="soon-name">Bestia Humano</div>
-          <div class="soon-msg">Sus habilidades se revelarán cuando el momento llegue... el origen de todo está en preparación.</div>
+
+      <!-- ══ HUMANO UNLOCKED ══ -->
+      <div id="beast-humano">
+        <div class="unlocked-bar">
+          <span class="unlocked-dot"></span>
+          Habilidades desbloqueadas
         </div>
-        <span class="soon-badge">📜 En preparación</span>
-      </div>
+
+        <div class="beast-panel">
+          <!-- BANNER -->
+          <div class="beast-banner">
+            <span class="beast-emoji-big">👤</span>
+            <div class="beast-banner-info">
+              <div class="beast-banner-name">Bestia Humano</div>
+              <div class="beast-banner-sub">TODAS las Habilidades EXPLICADAS · Anime RPG</div>
+            </div>
+            <span class="beast-type-badge badge-origen">⚖️ Origen</span>
+          </div>
+
+          <!-- VIDEO TIP -->
+          <div class="video-tip">
+            <div class="tip-label">💡 Lo que puedes decir al empezar el video</div>
+            <div class="tip-text">"Hoy les muestro cada habilidad de la Bestia Humano, el origen de todas las demás. No tiene ventaja elemental fija — depende 100% de qué tan bien la juegues."</div>
+          </div>
+
+          <!-- KEYBOARD ABILITIES -->
+          <div class="abilities-wrap">
+            <p class="abilities-subtitle">⌨️ Por habilidad — Teclado</p>
+            <div class="abilities-grid">
+
+              <!-- Q PASIVA -->
+              <div class="ability-card" style="--key-color:rgba(0,212,170,0.5);">
+                <div class="ability-key passive">Q</div>
+                <div class="ability-name">Pasiva — Legado Primordial</div>
+                <div class="ability-quote">"No nací con forma. Nací con voluntad."</div>
+                <div class="ability-desc">Reduce el daño elemental recibido un 15%, sin importar el tipo — no depende de resistencias fijas, se adapta a lo que enfrenta. Cada tercer golpe conectado con otra de sus habilidades reduce el cooldown de las demás.</div>
+                <div class="ability-night">
+                  <div class="night-label">Modo Noche</div>
+                  La reducción sube al 30%, y el ahorro de cooldown se activa cada dos golpes en vez de cada tres.
+                </div>
+              </div>
+
+              <!-- Z -->
+              <div class="ability-card" style="--key-color:rgba(255,80,0,0.5);">
+                <div class="ability-key">Z</div>
+                <div class="ability-name">Golpe Certero</div>
+                <div class="ability-quote">"Preciso. Ni un movimiento de más."</div>
+                <div class="ability-desc">Ataque cuerpo a cuerpo veloz que golpea el punto exacto del enemigo. Cooldown bajo, pensado para encadenarse con el resto del kit.</div>
+                <div class="ability-night">
+                  <div class="night-label">Modo Noche</div>
+                  El golpe ignora una parte de la defensa del objetivo.
+                </div>
+              </div>
+
+              <!-- X -->
+              <div class="ability-card" style="--key-color:rgba(255,180,0,0.5);">
+                <div class="ability-key">X</div>
+                <div class="ability-name">Instinto de Supervivencia</div>
+                <div class="ability-quote">"El peligro enseña rápido."</div>
+                <div class="ability-desc">Activa una esquiva automática: el siguiente golpe que recibiría queda anulado por completo.</div>
+                <div class="ability-night">
+                  <div class="night-label">Modo Noche</div>
+                  Si la esquiva conecta, reduce brevemente el cooldown de sus otras habilidades.
+                </div>
+              </div>
+
+              <!-- C -->
+              <div class="ability-card" style="--key-color:rgba(68,136,255,0.5);">
+                <div class="ability-key">C</div>
+                <div class="ability-name">Grito de Voluntad</div>
+                <div class="ability-quote">"Una voz. Ninguna forma fija."</div>
+                <div class="ability-desc">Libera un grito que aumenta su velocidad de ataque por unos segundos.</div>
+                <div class="ability-night">
+                  <div class="night-label">Modo Noche</div>
+                  También aumenta su velocidad de movimiento mientras dure el efecto.
+                </div>
+              </div>
+
+              <!-- V -->
+              <div class="ability-card" style="--key-color:rgba(176,96,255,0.5);">
+                <div class="ability-key">V</div>
+                <div class="ability-name">Adaptación</div>
+                <div class="ability-quote">"Lo que me hiere, se vuelve mío."</div>
+                <div class="ability-desc">Copia temporalmente un rasgo de la última bestia que lo golpeó, y lo adapta a su propio combate.</div>
+                <div class="ability-night">
+                  <div class="night-label">Modo Noche</div>
+                  El rasgo copiado es más potente y dura más tiempo.
+                </div>
+              </div>
+
+              <!-- E ACTIVA -->
+              <div class="ability-card" style="--key-color:rgba(255,34,85,0.6);">
+                <div class="ability-key active-key">E</div>
+                <div class="ability-name">Activa — Génesis</div>
+                <div class="ability-quote">"Todo empezó aquí."</div>
+                <div class="ability-desc">La habilidad más poderosa del Humano. Libera toda su energía en una explosión de luz pura que golpea a los enemigos cercanos y los aturde brevemente.</div>
+                <div class="ability-night">
+                  <div class="night-label">Modo Noche</div>
+                  Cada enemigo alcanzado por la explosión le devuelve una porción de vida.
+                </div>
+              </div>
+
+              <!-- T TRANSFORMACION -->
+              <div class="ability-card" style="--key-color:rgba(255,215,0,0.5);">
+                <div class="ability-key" style="border-color:rgba(255,215,0,0.4);color:#ffd700;">T</div>
+                <div class="ability-name">Transformación — Forma Primordial</div>
+                <div class="ability-quote">"Vuelvo a ser lo primero que fui."</div>
+                <div class="ability-desc">Brilla con luz pura, reduce el cooldown de todas sus habilidades, y aumenta ligeramente su velocidad de movimiento. Dura 30 segundos.</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- VIDEO TIP 2 -->
+          <div class="video-tip" style="margin-top:0;">
+            <div class="tip-label">💡 Lo que puedes decir al mostrar Q y E</div>
+            <div class="tip-text">"La Q no reduce un solo elemento, los reduce todos — el Humano no elige bando."<br><br>"La E es Génesis: resume su lore en un solo golpe. Todo lo que existe empezó en él, y la explosión lo demuestra."</div>
+          </div>
+
+        </div><!-- end beast-panel -->
+      </div><!-- end beast-humano -->
     </div>
 
     <div class="divider"></div>
@@ -571,6 +684,10 @@ window.addEventListener('scroll', () => {
 
 function scrollToBeast(){
   document.getElementById('beast-rino').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function scrollToHumano(){
+  document.getElementById('beast-humano').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 // Reveal on scroll
